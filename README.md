@@ -32,11 +32,17 @@ The head of data has one month to explain who the best customers are, whether of
 | Targeted scenario (900 members, 25% response, **assumed**) | **+₹3,150** vs actual −₹1,920 |
 | Tomatoes at one store (6 weeks) | 2,480 kg ordered, 2,205 kg sold, 275 kg wasted (12.5% of sales). Stockouts in 2 of 6 weeks |
 
+## KPI dashboard
+
+![KPI dashboard](kpi_dashboard.png)
+
+Open `index.html` in a browser to view the interactive version. If GitHub Pages is enabled, the live link is `https://apoorvbajpai-analytics.github.io/retail-customer-analytics/`.
+
 ## Charts
 
-![Campaign P&L](charts/campaign_pnl.png)
-![Segments vs break-even](charts/segment_vs_breakeven.png)
-![Tomato ordered vs sold](charts/tomato_ordered_vs_sold.png)
+![Campaign P&L](campaign_pnl.png)
+![Segments vs break-even](segment_vs_breakeven.png)
+![Tomato ordered vs sold](tomato_ordered_vs_sold.png)
 
 ## Recommendations
 
@@ -52,7 +58,7 @@ The head of data has one month to explain who the best customers are, whether of
 
 ```bash
 pip install pandas matplotlib
-python analysis/campaign_analysis.py
+python campaign_analysis.py
 ```
 
 ## Limitations

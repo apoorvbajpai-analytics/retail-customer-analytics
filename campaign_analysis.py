@@ -1,7 +1,7 @@
 """
 Retail Customer Analytics - Campaign profitability & waste analysis
 Academic case study (fictional company and data). Inputs are summary figures from the case exhibits.
-Run: python analysis/campaign_analysis.py
+Run: python campaign_analysis.py
 """
 import os
 import pandas as pd
@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "charts")
+OUT = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(OUT, exist_ok=True)
 
 COST_PER_CONTACT = 4      # Rs

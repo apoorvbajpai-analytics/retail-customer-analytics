@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Retail Customer Analytics: KPI Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ec;--card:#fbfdfa;--ink:#14281d;--mut:#5b6f62;--line:#d5e0d3;--ok:#2f7a4b;--bad:#b3321f;--amb:#d79a1f;--blue:#2e5e8a;--trk:#e3ebe1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1b14;--card:#16261c;--ink:#e6f0e8;--mut:#9bb1a1;--line:#27402f;--ok:#4cb072;--bad:#ef6a55;--amb:#e8b44a;--blue:#6aa3d6;--trk:#223829}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1b14;--card:#16261c;--ink:#e6f0e8;--mut:#9bb1a1;--line:#27402f;--ok:#4cb072;--bad:#ef6a55;--amb:#e8b44a;--blue:#6aa3d6;--trk:#223829}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 40px}
+h1{font-size:clamp(26px,4vw,38px);font-weight:800;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 22px;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.k small{display:block;color:var(--mut);font-size:13px}
+.k strong{display:block;font-size:30px;font-weight:800;margin:2px 0;letter-spacing:-.02em}
+.k span{font-size:13px;color:var(--mut)}
+.k.bad strong{color:var(--bad)}.k.ok strong{color:var(--ok)}
+.hero{border-left:6px solid var(--amb)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.c.wide{grid-column:1/-1}
+h2{font-size:17px;font-weight:600;margin:0 0 2px}
+.c p{margin:0 0 12px;color:var(--mut);font-size:14px}
+.r{display:grid;grid-template-columns:118px 1fr 70px;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.r .v{text-align:right;font-variant-numeric:tabular-nums}
+.t{position:relative;height:16px;background:var(--trk);border-radius:3px}
+.t i{display:block;height:100%;border-radius:3px;background:var(--blue)}
+.t i.ok{background:var(--ok)}.t i.bad{background:var(--bad)}.t i.amb{background:var(--amb)}
+.t b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:8px}
+.lg u{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;text-decoration:none;vertical-align:-1px}
+.st{display:flex;height:16px;border-radius:3px;overflow:hidden;background:var(--trk)}
+.st i{display:block;height:100%}
+.wk{display:flex;gap:10px;align-items:flex-end;height:170px;padding-top:6px}
+.wk div{flex:1;text-align:center;font-size:12px;color:var(--mut)}
+.wk .p{display:flex;gap:3px;align-items:flex-end;justify-content:center;height:130px}
+.wk .p i{display:block;width:42%;border-radius:3px 3px 0 0}
+.wk em{display:block;font-style:normal;color:var(--bad);font-size:11px;min-height:14px}
+.note{margin-top:18px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Retail customer analytics</h1>
+<p class="sub">A regional grocery chain sent every offer to all 3,000 loyalty members and lost money on each campaign. The break-even line explains why, and shows who is worth contacting.</p>
+
+<div class="kpis">
+<div class="k hero"><small>Break-even acceptance</small><strong>13.33%</strong><span>₹4 cost ÷ ₹30 contribution</span></div>
+<div class="k bad"><small>Net result, 5 campaigns</small><strong>−₹23,460</strong><span>All five lost money</span></div>
+<div class="k ok"><small>Targeted scenario</small><strong>+₹3,150</strong><span>900 members at 25% (assumed)</span></div>
+<div class="k bad"><small>Fresh spoilage</small><strong>7.1%</strong><span>Target is 4%</span></div>
+<div class="k bad"><small>Tomato waste, 6 weeks</small><strong>12.5%</strong><span>275 kg of 2,205 kg sold</span></div>
+</div>
+
+<div class="grid">
+<section class="c wide"><h2>Acceptance rate by campaign</h2><p>No campaign reached the break-even line.</p><div id="camp"></div><div class="lg"><span><u style="background:var(--ink)"></u>Break-even 13.33%</span><span><u style="background:var(--bad)"></u>Below break-even</span></div></section>
+
+<section class="c"><h2>Profit or loss per campaign</h2><p>Each send costs ₹12,000 (3,000 × ₹4).</p><div id="pnl"></div></section>
+
+<section class="c"><h2>Response by household type</h2><p>Latest campaign. Only couples with no children clear break-even.</p><div id="seg"></div></section>
+
+<section class="c"><h2>How each household orders</h2><p>Share of orders by channel, last two years.</p><div id="chan"></div><div class="lg"><span><u style="background:var(--ok)"></u>Store</span><span><u style="background:var(--blue)"></u>App</span><span><u style="background:var(--amb)"></u>WhatsApp</span></div></section>
+
+<section class="c"><h2>Where the money is spent</h2><p>Staples and fresh produce make up 52% of spend.</p><div id="cat"></div></section>
+
+<section class="c"><h2>Fresh spoilage by region</h2><p>Share of fresh sales. Surat and Ahmedabad are furthest from target.</p><div id="reg"></div><div class="lg"><span><u style="background:var(--ink)"></u>Target 4%</span></div></section>
+
+<section class="c"><h2>One store, tomatoes, weekly kg</h2><p>Waste in weeks 1, 3, 4 and 6. Stockouts in weeks 2 and 5 lost sales.</p>
+<div class="wk" id="wk"></div><div class="lg"><span><u style="background:var(--amb)"></u>Ordered</span><span><u style="background:var(--ok)"></u>Sold</span></div></section>
+</div>
+
+<p class="note">Academic case study based on a fictional teaching case; company name anonymised and all data fictional. Figures come from the case exhibits. The targeted scenario assumes 900 members at 25% response and is not the output of a trained model.</p>
+</div>
+
+<script>
+function rows(id,items,o){
+  var h="";
+  items.forEach(function(d){
+    var cls=o.mark!=null?(d.v>=o.mark?"ok":"bad"):(d.c||"");
+    h+='<div class="r"><span>'+d.l+'</span><div class="t"><i class="'+cls+'" style="width:'+(d.v/o.max*100)+'%"></i>'+
+       (o.mark!=null?'<b style="left:'+(o.mark/o.max*100)+'%"></b>':'')+'</div><span class="v">'+o.fmt(d.v)+'</span></div>';
+  });
+  document.getElementById(id).innerHTML=h;
+}
+var pct=function(v){return v.toFixed(1)+"%"};
+var BE=13.33;
+
+rows("camp",[
+  {l:"Diwali 2024",v:12.4},{l:"Holi 2025",v:4.1},{l:"Monsoon 2025",v:2.3},
+  {l:"Diwali 2025",v:10.6},{l:"Republic Day 2026",v:11.2}
+],{max:16,mark:BE,fmt:pct});
+
+var pnl=[["Diwali 2024",-840],["Holi 2025",-8310],["Monsoon 2025",-9930],["Diwali 2025",-2460],["Republic Day 2026",-1920]];
+rows("pnl",pnl.map(function(p){return {l:p[0],v:-p[1],c:"bad"}}),{max:10500,fmt:function(v){return "−₹"+v.toLocaleString("en-IN")}});
+
+rows("seg",[{l:"Nuclear",v:12.8},{l:"Joint",v:7.9},{l:"Couple, no kids",v:14.0},{l:"Single",v:8.6}],{max:16,mark:BE,fmt:pct});
+
+rows("cat",[
+  {l:"Staples",v:34,c:"amb"},{l:"Fresh produce",v:18,c:"amb"},{l:"Packaged food",v:15},
+  {l:"Dairy, bakery",v:14},{l:"Personal care",v:8},{l:"Home care",v:6},{l:"Festive gifting",v:5}
+],{max:40,fmt:function(v){return v+"%"}});
+
+rows("reg",[
+  {l:"Pune",v:5.8},{l:"Mumbai suburbs",v:6.4},{l:"Bengaluru",v:7.6},{l:"Surat, Ahmedabad",v:8.9}
+].map(function(d){d.c=d.v>8?"bad":"amb";return d}),{max:10,fmt:function(v){return v.toFixed(1)+"%"}});
+document.querySelectorAll("#reg .t").forEach(function(t){t.insertAdjacentHTML("beforeend",'<b style="left:40%"></b>')});
+
+var ch=[["Nuclear",38,22,6],["Joint",52,6,14],["Couple, no kids",24,31,3],["Single",12,19,2]],hc="";
+ch.forEach(function(c){
+  var t=c[1]+c[2]+c[3];
+  hc+='<div class="r" style="grid-template-columns:118px 1fr"><span>'+c[0]+'</span><div class="st" title="Store '+c[1]+', app '+c[2]+', WhatsApp '+c[3]+'">'+
+    '<i style="width:'+c[1]/t*100+'%;background:var(--ok)"></i><i style="width:'+c[2]/t*100+'%;background:var(--blue)"></i><i style="width:'+c[3]/t*100+'%;background:var(--amb)"></i></div></div>';
+});
+document.getElementById("chan").innerHTML=hc;
+
+var wk=[[420,365],[400,400],[430,330],[380,350],[400,400],[450,360]],hw="";
+wk.forEach(function(w,i){
+  var out=w[0]-w[1]===0;
+  hw+='<div><div class="p"><i style="height:'+w[0]/450*100+'%;background:var(--amb)"></i><i style="height:'+w[1]/450*100+'%;background:var(--ok)"></i></div>W'+(i+1)+'<em>'+(out?"Stockout":(w[0]-w[1])+" kg wasted")+'</em></div>';
+});
+document.getElementById("wk").innerHTML=hw;
+</script>
+</body>
+</html>
